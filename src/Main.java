@@ -1,15 +1,15 @@
 import redeneural.Neuronio;
+import redeneural.RedeNeural;
 
 import java.util.Random;
 
 public class Main {
 
     public static void main(String[] args) {
-        double[] entradas = {20, 20};
+        double[] entradas = {1, 1};
+        RedeNeural redeNeural = new RedeNeural(entradas.length, 4, 40);
 
-        Neuronio neuronio = new Neuronio(entradas.length, new Random(42));
-
-        System.out.println(neuronio.calcular(entradas));
+        System.out.println(redeNeural.prever(entradas));
 
     }
 

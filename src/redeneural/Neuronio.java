@@ -10,10 +10,8 @@ public class Neuronio {
     public Neuronio(int qtdEntradas, Random random){
         pesos = new double[qtdEntradas];
         for(int i = 0;i <qtdEntradas; i++)
-            //pesos[i] = random.nextDouble() * 2 - 1;
-            pesos[i] = 20;
-        //bias = random.nextDouble()*2-1;
-        bias = -10;
+            pesos[i] = random.nextDouble() * 2 - 1;
+        bias = random.nextDouble()*2-1;
     }
 
     public double calcular(double[] entradas){
