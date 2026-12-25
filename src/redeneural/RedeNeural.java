@@ -26,7 +26,7 @@ public class RedeNeural {
 
     }
 
-    public void treinar(double entradas[], double real, double taxa){
+    public void treinar(double[] entradas, double real, double taxa){
         double previsao = prever(entradas);
         double erro = previsao - real;
         double deltaSaida = erro * previsao * (1 - previsao);
