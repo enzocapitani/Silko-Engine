@@ -30,4 +30,23 @@ public class Neuronio {
         return 1/(1+ Math.exp(-soma));
     }
 
+    public void ajustar(double taxa, double[] entrada){
+        for(int i = 0; i < pesos.length; i++)
+            pesos[i] = pesos[i] - taxa * delta * entrada[i];
+
+        bias = bias - taxa * delta;
+    }
+
+    public void setDelta(double delta){
+        this.delta = delta;
+    }
+
+    public double[] getPesos(){
+        return pesos;
+    }
+
+    public double getSaida(){
+        return saida;
+    }
+
 }
