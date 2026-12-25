@@ -35,12 +35,13 @@ public class RedeNeural {
         saida.setDelta(deltaSaida);
 
         for (int i = 0; i < neuronios.length; i++) {
-            double saidaNeuronio = neuronios[i].getSaida();
-            double delta = deltaSaida * saida.getPesos()[i] * saidaNeuronio * (1 - saidaNeuronio);
+            saidasNeuronios[i] = neuronios[i].getSaida();
+            double delta = deltaSaida * saida.getPesos()[i] * saidasNeuronios[i] * (1 - saidasNeuronios[i]);
             neuronios[i].setDelta(delta);
+            neuronios[i].ajustar(taxa, entradas);
         }
 
-
+        saida.ajustar(taxa, saidasNeuronios);
 
     }
 
