@@ -1,6 +1,9 @@
 import model.RegistroDiario;
 import redeneural.Normalizador;
 import redeneural.RedeNeural;
+
+import java.util.Scanner;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -15,17 +18,40 @@ public class Main {
      Valor em escala de 1 a 5 do meu cansaço e do humor de ontem.
     */
     private static void humor(){
+        Scanner scr = new Scanner(System.in);
         RegistroDiario registroDiario = new RegistroDiario();
         registroDiario.capturarDados();
+        boolean certo = false;
 
         double[] normalizados = Normalizador.normalizarRegistro(registroDiario);
 
         RedeNeural redeNeural = new RedeNeural(normalizados.length, 8, 42);
 
-        double previsao = Normalizador.normalizarSaida(redeNeural.prever(normalizados), 5, 1);
+        while(!certo){
+            double previsao = Normalizador.normalizarSaida(redeNeural.prever(normalizados), 5, 1);
+            double humorReal;
 
-        System.out.printf("Acho que seu humor hoje em uma escala de 1 a 5 é de : %.1f\n", previsao);
+            System.out.printf("Acho que seu humor hoje em uma escala de 1 a 5 é de : %.1f\n", previsao);
 
+            System.out.println("Estou certo? true ou false");
+            certo = scr.nextBoolean();
+
+            if(certo){
+                break;
+            } else {
+                System.out.println("Digite abaixo o seu humor de hoje: ");
+                humorReal = scr.nextDouble();
+            }
+
+            treinarHumor(redeNeural, normalizados, Normalizador.normalizar(humorReal, 5, 1), 0.5);
+        }
+
+    }
+
+    public static void treinarHumor(RedeNeural redeNeural, double[] normalizados, double humorReal, double taxa){
+        for(int i = 0; i < 10; i++){
+            redeNeural.treinar(normalizados, humorReal, taxa);
+        }
     }
 
     /*
