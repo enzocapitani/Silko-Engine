@@ -1,3 +1,4 @@
+import file.GuardarPesos;
 import model.RegistroDiario;
 import redeneural.Normalizador;
 import redeneural.RedeNeural;
@@ -6,8 +7,12 @@ import java.util.Scanner;
 
 public class Main {
 
+    static RedeNeural redeNeural;
+
     public static void main(String[] args) {
-        humor();
+        double[][] entradas = { {1,1},{1,0},{0,1},{0,0} };
+        redeNeural = new RedeNeural(entradas.length, 8, 42);
+        GuardarPesos.guardar(redeNeural ,"teste.txt");
     }
 
     /*
@@ -25,7 +30,7 @@ public class Main {
 
         double[] normalizados = Normalizador.normalizarRegistro(registroDiario);
 
-        RedeNeural redeNeural = new RedeNeural(normalizados.length, 8, 42);
+        redeNeural = new RedeNeural(normalizados.length, 8, 42);
 
         while(!certo){
             double previsao = Normalizador.normalizarSaida(redeNeural.prever(normalizados), 5, 1);

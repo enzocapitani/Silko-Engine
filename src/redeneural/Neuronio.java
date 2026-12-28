@@ -49,4 +49,8 @@ public class Neuronio {
         return saida;
     }
 
+    public double getBias(){
+        return bias;
+    }
+
 }

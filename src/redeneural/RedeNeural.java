@@ -45,4 +45,12 @@ public class RedeNeural {
 
     }
 
+    public Neuronio[] getNeuronios(){
+        return this.neuronios;
+    }
+
+    public Neuronio getSaida(){
+        return this.saida;
+    }
+
 }
