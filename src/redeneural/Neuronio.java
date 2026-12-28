@@ -53,4 +53,23 @@ public class Neuronio {
         return bias;
     }
 
+    public void setPesos(double[] pesos){
+        this.pesos = pesos;
+    }
+
+    public void setBias(double bias){
+        this.bias = bias;
+    }
+
+    public void setBiasPesos(double[] pesosBias){
+
+        for (int i = 0; i < pesos.length; i++) {
+            pesos[i] = pesosBias[i];
+        }
+
+        setBias(pesosBias[pesosBias.length - 1]);
+
+    }
+
+
 }

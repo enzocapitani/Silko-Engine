@@ -7,7 +7,11 @@ public class RedeNeural {
     private Neuronio[] neuronios;
     private Neuronio saida;
 
-    public RedeNeural(int qtdEntradas, int qtdOcultos, long seed){
+    public RedeNeural(){
+
+    }
+
+    public void gerarNeuronios(int qtdEntradas, int qtdOcultos, long seed){
         Random rand = new Random(seed);
         neuronios = new Neuronio[qtdOcultos];
         for(int i = 0; i < qtdOcultos; i++)
@@ -42,6 +46,13 @@ public class RedeNeural {
         }
 
         saida.ajustar(taxa, saidasNeuronios);
+
+    }
+
+    public void definirPesos(double[][] pesos){
+        for(int i = 0; i < pesos.length; i++){
+            neuronios[i].setBiasPesos(pesos[i]);
+        }
 
     }
 
